@@ -1,32 +1,20 @@
-# React + TypeScript + Vite
+# Aarna Foundation Website
 
-This template provides a minimal setup to get React working in Vite with HMR and some Oxlint rules.
+Aarna Foundation website built with Vite and React, deployed on Domainz cPanel. API traffic goes to the IIS/Node backend.
 
-Currently, two official plugins are available:
+## Local development
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+1. Install dependencies with `npm install`.
+2. Copy `.env.example` to `.env` and set `VITE_API_URL=https://iis.net.in/aarna-dev` (plus any local sheet/email vars if needed).
+3. Run `npm run dev`.
 
-## React Compiler
+## cPanel deployment
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+- Build with `npm run build` (output in `dist`)
+- `.cpanel.yml` copies `dist/` to the Domainz document root
+- `public/.htaccess` handles SPA routing on Apache
+- Production API base URL is set in [`.env.production`](.env.production)
 
-## Expanding the Oxlint configuration
+After deploy, browser API requests should look like:
 
-If you are developing a production application, we recommend enabling type-aware lint rules by installing `tsrs` and editing `.oxlintrc.json`:
-
-```json
-{
-  "$schema": "./node_modules/oxlint/configuration_schema.json",
-  "plugins": ["react", "typescript", "oxc"],
-  "options": {
-    "typeAware": true
-  },
-  "rules": {
-    "react/rules-of-hooks": "error",
-    "react/only-export-components": ["warn", { "allowConstantExport": true }]
-  }
-}
-```
-
-See the [Oxlint rules documentation](https://oxc.rs/docs/guide/usage/linter/rules) for the full list of rules and categories.
+`https://iis.net.in/aarna-dev/api/submit-donation`

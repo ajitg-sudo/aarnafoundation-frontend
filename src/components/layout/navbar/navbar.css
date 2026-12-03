@@ -1,0 +1,91 @@
+/* Navbar utilities — prefer transform/opacity; colors from Tailwind tokens */
+
+.link-draw {
+  background-image: linear-gradient(currentColor, currentColor);
+  background-size: 0% 1px;
+  background-position: left bottom;
+  background-repeat: no-repeat;
+  transition: background-size 300ms cubic-bezier(0.22, 1, 0.36, 1), color 200ms ease;
+}
+
+.link-draw:hover,
+.link-draw:focus-visible,
+.link-draw.is-active {
+  background-size: 100% 1px;
+}
+
+.btn-sweep {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+}
+
+.btn-sweep > .btn-sweep-label {
+  position: relative;
+  z-index: 1;
+}
+
+.btn-sweep > .btn-sweep-shine {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  transform: translateX(-101%);
+  transition: transform 450ms cubic-bezier(0.22, 1, 0.36, 1);
+  pointer-events: none;
+}
+
+.btn-sweep:hover > .btn-sweep-shine,
+.btn-sweep:focus-visible > .btn-sweep-shine {
+  transform: translateX(0%);
+}
+
+.btn-sweep:active {
+  transform: scale(0.97);
+}
+
+.btn-sweep-light {
+  @apply bg-white text-primary-800;
+}
+
+.btn-sweep-light > .btn-sweep-shine {
+  @apply bg-primary-100;
+}
+
+.btn-sweep-solid {
+  @apply bg-primary-600 text-white;
+}
+
+.btn-sweep-solid > .btn-sweep-shine {
+  @apply bg-primary-500;
+}
+
+.btn-sweep-solid:hover {
+  @apply text-white;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .link-draw {
+    transition: none;
+  }
+
+  .link-draw:hover,
+  .link-draw:focus-visible,
+  .link-draw.is-active {
+    background-size: 100% 1px;
+  }
+
+  .btn-sweep > .btn-sweep-shine {
+    transition: none;
+    transform: none;
+    opacity: 0;
+  }
+
+  .btn-sweep:hover > .btn-sweep-shine,
+  .btn-sweep:focus-visible > .btn-sweep-shine {
+    opacity: 0.12;
+  }
+
+  .btn-sweep:active {
+    transform: none;
+  }
+}
