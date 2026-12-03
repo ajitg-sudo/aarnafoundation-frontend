@@ -3,4 +3,4 @@ deployment:
   tasks:
     - export DEPLOYPATH=/home9/iisnet/aarnafoundationindia.org/
     - /bin/mkdir -p $DEPLOYPATH
-    - /bin/cp -RF dist/. $DEPLOYPATH
+    - /bin/cp -Rf dist/. $DEPLOYPATH
