@@ -1,0 +1,6 @@
+---
+deployment:
+  tasks:
+    - export DEPLOYPATH=/home9/iisnet/public_html/
+    - /bin/mkdir -p $DEPLOYPATH
+    - /bin/cp -RF dist/. $DEPLOYPATH
