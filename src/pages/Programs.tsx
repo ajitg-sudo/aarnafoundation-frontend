@@ -20,7 +20,6 @@ import {
   Sofa,
   Stethoscope,
 } from 'lucide-react';
-import { withFreeGlow } from '../components/ui/FreeGlowText';
 import { publicAsset } from '../lib/publicAssets';
 
 const ease = [0.22, 1, 0.36, 1] as const;
@@ -485,30 +484,30 @@ const empowerHerFrames = [
 
 const swachhtaFrames = [
   {
-    src: '/new-img/cleanup-drive/opt/team.jpg',
-    alt: 'Aarna Foundation volunteers gathered by the water before a Swachhta Seva cleanup',
-    width: 1100,
-    height: 825,
+    src: '/new-img/beach-cleanup/new-1.jpeg',
+    alt: 'Aarna Foundation volunteers collecting waste along the beach during a Swachhta Seva drive',
+    width: 1024,
+    height: 768,
     sizes: '(min-width: 1024px) 36rem, (min-width: 640px) 50vw, 100vw',
-    position: 'object-[center_42%]',
+    position: 'object-[center_45%]',
     frame: 'col-span-2 aspect-[16/9]',
   },
   {
-    src: '/new-img/cleanup-drive/opt/picking.jpg',
-    alt: 'Two volunteers collecting litter into a sack during a cleanup drive',
-    width: 640,
-    height: 853,
+    src: '/new-img/beach-cleanup/new-2.jpeg',
+    alt: 'Volunteer beside the Aarna Foundation banner at a beach cleanup drive',
+    width: 768,
+    height: 1024,
     sizes: '(min-width: 640px) 18vw, 50vw',
-    position: 'object-[center_30%]',
+    position: 'object-[center_25%]',
     frame: 'aspect-[4/5] sm:aspect-square',
   },
   {
-    src: '/new-img/cleanup-drive/opt/shoreline.jpg',
-    alt: 'Volunteers filling a sack with waste along a littered shoreline',
-    width: 640,
-    height: 853,
+    src: '/new-img/beach-cleanup/new-3.jpeg',
+    alt: 'Volunteers with collected waste bags along the shoreline',
+    width: 768,
+    height: 1024,
     sizes: '(min-width: 640px) 18vw, 50vw',
-    position: 'object-[center_34%]',
+    position: 'object-[center_20%]',
     frame: 'aspect-[4/5] sm:aspect-square',
   },
 ];
@@ -550,8 +549,8 @@ const Programs: React.FC = () => {
           className="h-10 w-12 object-contain"
         />
       ),
-      title: 'Free Ambulance Seva',
-      description: 'Free Ambulance Seva is Aarna Foundation’s emergency support initiative to ensure that families can access urgent ambulance help without losing time to financial stress. The service is being built for moments when immediate transport can make all the difference, especially for people who cannot afford high private ambulance charges.',
+      title: 'Ambulance Seva',
+      description: 'Ambulance Seva is Aarna Foundation’s emergency support initiative to ensure that families can access urgent ambulance help without losing time to financial stress. The service is being built for moments when immediate transport can make all the difference, especially for people who cannot afford high private ambulance charges.',
       activities: [
         'Responding faster when families face a medical emergency',
         'Reducing delays caused by urgent fundraising during a crisis',
@@ -768,9 +767,7 @@ const Programs: React.FC = () => {
                       <div className="flex items-center mb-4">
                         {program.icon}
                         <h3 className="text-2xl font-semibold ml-3">
-                          {program.id === 'free-ambulance-seva'
-                            ? withFreeGlow(program.title)
-                            : program.title}
+                          {program.title}
                         </h3>
                       </div>
                       <p className="program-dropcap mb-6 text-neutral-700">{program.description}</p>
@@ -822,6 +819,22 @@ const Programs: React.FC = () => {
                           frames={swachhtaFrames}
                           className="grid-cols-2"
                         />
+                      ) : program.id === 'Leftover Food' ? (
+                        <figure className="w-full overflow-hidden rounded-2xl bg-neutral-950 shadow-md ring-1 ring-neutral-200/80">
+                          <video
+                            controls
+                            playsInline
+                            preload="metadata"
+                            poster={program.image}
+                            className="aspect-video w-full bg-black object-contain"
+                            aria-label="Leftover Food – Turning Surplus into Smiles"
+                          >
+                            <source
+                              src={publicAsset('videos/leftover-food-video.mp4')}
+                              type="video/mp4"
+                            />
+                          </video>
+                        </figure>
                       ) : (
                         <img
                           src={program.image}

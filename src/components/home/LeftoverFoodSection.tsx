@@ -3,11 +3,14 @@ import { Link } from 'react-router-dom';
 import { ArrowRight } from 'lucide-react';
 import { publicAsset } from '../../lib/publicAssets';
 
+const leftoverFoodVideo = publicAsset('videos/leftover-food-video.mp4');
+const leftoverFoodPoster = publicAsset('new-img/annadaan/opt/sharing-rations.jpg');
+
 const LeftoverFoodSection: React.FC = () => {
   return (
     <section className="section bg-white" aria-labelledby="leftover-food-heading">
       <div className="container-custom">
-        <div className="overflow-hidden rounded-3xl bg-primary-50 ring-1 ring-primary-100 lg:grid lg:grid-cols-[minmax(0,1.05fr)_minmax(0,0.95fr)]">
+        <div className="overflow-hidden rounded-3xl bg-primary-50 ring-1 ring-primary-100 lg:grid lg:grid-cols-[minmax(0,1.05fr)_minmax(0,0.95fr)] lg:items-center">
           <div className="flex flex-col justify-center px-6 py-8 sm:px-10 sm:py-12">
             <p className="mb-3 text-xs font-semibold uppercase tracking-[0.28em] text-primary-700">
               Food initiative
@@ -39,14 +42,19 @@ const LeftoverFoodSection: React.FC = () => {
             </Link>
           </div>
 
-          <div className="relative min-h-[18rem] sm:min-h-[22rem] lg:min-h-full">
-            <img
-              src={publicAsset('new-img/annadaan/opt/sharing-rations.jpg')}
-              alt="Surplus food being shared with people in need"
-              className="absolute inset-0 h-full w-full object-cover"
-              loading="lazy"
-              decoding="async"
-            />
+          <div className="flex items-center justify-center px-4 pb-6 sm:px-8 sm:pb-8 lg:py-8 lg:pr-8 lg:pl-2">
+            <figure className="w-full overflow-hidden rounded-2xl bg-neutral-950 shadow-md ring-1 ring-neutral-900/10">
+              <video
+                controls
+                playsInline
+                preload="metadata"
+                poster={leftoverFoodPoster}
+                className="aspect-video w-full bg-black object-contain"
+                aria-label="Leftover Food – Turning Surplus into Smiles"
+              >
+                <source src={leftoverFoodVideo} type="video/mp4" />
+              </video>
+            </figure>
           </div>
         </div>
       </div>

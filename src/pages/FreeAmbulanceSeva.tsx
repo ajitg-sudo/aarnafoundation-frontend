@@ -1,6 +1,5 @@
 import { Link } from 'react-router-dom';
 import { ArrowRight, Clock3, Heart, Phone } from 'lucide-react';
-import FreeGlowText from '../components/ui/FreeGlowText';
 import { publicAsset } from '../lib/publicAssets';
 
 const collageImage = publicAsset('new-img/ambulance-seva/Aarna Foundation Ambulance Collage.png');
@@ -40,7 +39,7 @@ const supportPoints = [
 const ambulanceVideos = [
   {
     src: publicAsset('new-img/ambulance-seva/WhatsApp Video 2026-11-17 at 14.41.22.mp4'),
-    title: 'Free Ambulance Seva in action',
+    title: 'Ambulance Seva in action',
   },
   {
     src: publicAsset('new-img/ambulance-seva/WhatsApp Video 2026-11-17 at 14.41.22 (1).mp4'),
@@ -69,7 +68,7 @@ const FreeAmbulanceSeva = () => {
               Emergency support
             </p>
             <h1 id="ambulance-hero" className="mb-5 text-balance text-white">
-              <FreeGlowText /> Ambulance Seva
+              Ambulance Seva
             </h1>
             <p className="mb-8 max-w-2xl text-lg text-white/90 md:text-xl">
               No family should lose precious time in an emergency because an ambulance is too expensive.
@@ -103,7 +102,7 @@ const FreeAmbulanceSeva = () => {
             <div className="overflow-hidden rounded-3xl bg-neutral-100 shadow-md ring-1 ring-neutral-200/70">
               <img
                 src={collageImage}
-                alt="Aarna Foundation Free Ambulance Seva collage"
+                alt="Aarna Foundation Ambulance Seva collage"
                 className="h-full w-full object-cover"
                 loading="lazy"
                 decoding="async"
@@ -128,7 +127,7 @@ const FreeAmbulanceSeva = () => {
               In motion
             </p>
             <h2 id="ambulance-videos" className="mb-3 text-neutral-900">
-              See Free Ambulance Seva
+              See Ambulance Seva
             </h2>
             <p className="text-neutral-600">
               Watch how this seva is taking shape — and why community support keeps emergency help within reach.

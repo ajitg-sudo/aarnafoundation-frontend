@@ -14,8 +14,9 @@ export type GalleryAlbum = {
 };
 
 function folder(name: string, label: string, files: string[]): GalleryShot[] {
+  const encodedFolder = name.split('/').map(encodeURIComponent).join('/');
   return files.map((file, index) => ({
-    src: `/new-img/${name}/${file}`,
+    src: `/new-img/${encodedFolder}/${encodeURIComponent(file)}`,
     alt: `${label} ${index + 1}`,
     kind: 'photo' as const,
   }));
@@ -102,6 +103,20 @@ export const galleryAlbums: GalleryAlbum[] = [
         'IMG-20261015-WA0034.jpg',
         'IMG-20261015-WA0032.jpg',
       ]),
+    ],
+  },
+  {
+    id: 'donation-drive',
+    title: 'Donation Drive',
+    summary: 'Essentials and support shared during community donation drives.',
+    shots: [
+      ...folder('donation drive', 'Donation drive', [
+        'img-1.jpg',
+        'img-2.jpg',
+        'img-3.jpg',
+      ]),
+      video('/new-img/donation%20drive/vid-1.mp4', 'Donation drive video 1'),
+      video('/new-img/donation%20drive/vid-2.mp4', 'Donation drive video 2'),
     ],
   },
   {
@@ -193,6 +208,10 @@ export const galleryAlbums: GalleryAlbum[] = [
     title: 'Beach Cleanup',
     summary: 'A shoreline cleanup with volunteers and collected waste.',
     shots: folder('beach-cleanup', 'Beach cleanup', [
+      'new-1.jpeg',
+      'new-2.jpeg',
+      'new-3.jpeg',
+      'new-4.jpeg',
       'IMG-20261015-WA0039.jpg',
       'IMG-20261015-WA0040.jpg',
       'IMG-20261015-WA0041.jpg',
@@ -235,6 +254,7 @@ export const galleryAlbums: GalleryAlbum[] = [
     title: 'Celebrations',
     summary: 'Rakshabandhan, birthdays, and a day out with the children.',
     shots: [
+      ...folder('celebrate-event', 'Event celebration', ['img-1.jpg']),
       ...folder('rakshabandhan', 'Rakshabandhan celebration', [
         'IMG-20261015-WA0071.jpg',
         'IMG-20261015-WA0072.jpg',

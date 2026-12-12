@@ -53,7 +53,7 @@ const PROGRAM_LINKS = [
   { label: 'Leftover Food', to: '/programs#Leftover%20Food' },
   { label: 'EmpowerHer', to: '/programs#EmpowerHer' },
   { label: 'Swachhta Seva', to: '/programs#Swachhta%20Seva' },
-  { label: 'Free Ambulance Seva', to: '/free-ambulance-seva' },
+  { label: 'Ambulance Seva', to: '/free-ambulance-seva' },
 ];
 
 export default function BlogPostPage() {

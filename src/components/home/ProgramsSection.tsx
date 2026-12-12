@@ -2,7 +2,6 @@ import React from 'react';
 import { Link } from 'react-router-dom';
 import { motion } from 'framer-motion';
 import { ArrowRight, BookOpen, Activity } from 'lucide-react';
-import { withFreeGlow } from '../ui/FreeGlowText';
 import { publicAsset } from '../../lib/publicAssets';
 
 const ProgramsSection: React.FC = () => {
@@ -16,7 +15,7 @@ const ProgramsSection: React.FC = () => {
           className="h-7 w-9 object-contain"
         />
       ),
-      title: 'Free Ambulance Seva',
+      title: 'Ambulance Seva',
       description: 'A new initiative to make emergency ambulance support available without financial delay for families in crisis.',
       image: publicAsset('new-img/ambulance-seva/Aarna Foundation Ambulance Collage.png'),
       link: '/free-ambulance-seva',
@@ -88,9 +87,7 @@ const ProgramsSection: React.FC = () => {
                 <div className="flex items-center mb-3">
                   {program.icon}
                   <h3 className="text-xl font-semibold ml-2">
-                    {program.id === 'free-ambulance-seva'
-                      ? withFreeGlow(program.title)
-                      : program.title}
+                    {program.title}
                   </h3>
                 </div>
                 <p className="text-neutral-600 mb-4 flex-grow">{program.description}</p>

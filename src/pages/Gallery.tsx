@@ -698,14 +698,27 @@ function Lightbox({
           onTouchEnd={onTouchEnd}
         >
           {shot.kind === 'video' ? (
-            <iframe
-              key={shot.key}
-              src={shot.src}
-              title={shot.alt}
-              className="aspect-video w-full rounded-2xl bg-black"
-              allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
-              allowFullScreen
-            />
+            /\.(mp4|webm|ogg)(\?.*)?$/i.test(shot.src) ? (
+              <video
+                key={shot.key}
+                controls
+                playsInline
+                preload="metadata"
+                className="max-h-[62vh] w-full rounded-2xl bg-black sm:max-h-[68vh]"
+                aria-label={shot.alt}
+              >
+                <source src={shot.src} type="video/mp4" />
+              </video>
+            ) : (
+              <iframe
+                key={shot.key}
+                src={shot.src}
+                title={shot.alt}
+                className="aspect-video w-full rounded-2xl bg-black"
+                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                allowFullScreen
+              />
+            )
           ) : (
             <img
               key={shot.key}

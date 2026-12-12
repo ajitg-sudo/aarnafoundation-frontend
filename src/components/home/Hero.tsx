@@ -53,7 +53,7 @@ const Hero: React.FC = () => {
               to="/free-ambulance-seva"
               className="btn bg-white text-red-700 hover:bg-red-50 text-base px-8 py-3 inline-flex items-center justify-center w-full sm:w-auto"
             >
-              Free Ambulance Seva
+              Ambulance Seva
               <img
                 src="/Ngo Images/Free Ambulance Icon.svg"
                 alt="Ambulance icon"
